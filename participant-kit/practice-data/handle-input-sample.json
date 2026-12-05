@@ -1,0 +1,673 @@
+{
+ "_about": "키트 폴더에서 node starter/agent.mjs dry practice-data/handle-input-sample.json(starter 폴더에서는 node agent.mjs dry ../practice-data/handle-input-sample.json)으로 서버 없이 handle을 한 번 불러 양식을 검사한다. 인계 후 시즌 1턴 입력의 형식을 보여 주는 견본이고, 품번·숫자·서류·정책 이름은 연습용으로 지어낸 것이다(state.levers와 defs.levers는 같은 견본 정책 둘. 실제 정책은 GET /api/definitions)(상품별 조치의 이름과 형식은 실제와 같다). defs는 GET /api/definitions와 같은 형식",
+ "round": {
+  "index": 0,
+  "day": 0,
+  "of": 3,
+  "next_day": 27,
+  "done": false
+ },
+ "state": {
+  "year": {
+   "id": "y1",
+   "label": "27FW",
+   "practice": false,
+   "start": "2027-12-05"
+  },
+  "open": true,
+  "round": {
+   "index": 0,
+   "day": 0,
+   "of": 3,
+   "next_day": 27,
+   "done": false
+  },
+  "generation": 0,
+  "terms": {
+   "inspection_units_per_team_day": 1000,
+   "inspection_cost_per_team_day": 500000,
+   "meeting_cost": 1000000,
+   "dual_factory": {
+    "setup_cost": 10000000,
+    "unit_cost_uplift": 0.1,
+    "leadtime_factor": 0.8
+   },
+   "ending_writedown_rate": 0.3
+  },
+  "signals": {
+   "stuck_units": 12000,
+   "cover_days": 40,
+   "stockout_share": 0.1,
+   "inspection_units_per_team_day": 1000,
+   "inspection_cost_per_team_day": 500000,
+   "meeting_cost": 1000000,
+   "dual_setup_cost": 10000000,
+   "dual_unit_cost_uplift": 0.1,
+   "ending_writedown_rate": 0.3
+  },
+  "signals_first": {
+   "stuck_units": 12000,
+   "cover_days": 40,
+   "stockout_share": 0.1,
+   "inspection_units_per_team_day": 1000,
+   "inspection_cost_per_team_day": 500000,
+   "meeting_cost": 1000000,
+   "dual_setup_cost": 10000000,
+   "dual_unit_cost_uplift": 0.1,
+   "ending_writedown_rate": 0.3
+  },
+  "left_policy": [
+   {
+    "key": "sample_basis",
+    "value": "full_price"
+   }
+  ],
+  "day_actions": [
+   {
+    "type": "preorder",
+    "sku_id": "ST26FKN901",
+    "value": true,
+    "reason": "견본 사유"
+   }
+  ],
+  "levers": {
+   "sample_cycle": 14,
+   "sample_scale": null
+  },
+  "lever_from": {
+   "sample_cycle": "company",
+   "sample_scale": "rule"
+  },
+  "actions": [
+   "reorder_now",
+   "ad_budget",
+   "preorder",
+   "inspect_first",
+   "rebalance",
+   "reorder_scale",
+   "promo"
+  ],
+  "decisions": 0
+ },
+ "skus": [
+  {
+   "sku_id": "ST26FKN901",
+   "name": "견본 니트 A",
+   "category": "니트",
+   "price": 89000,
+   "unit_cost": 31000,
+   "moq": 500,
+   "factory_leadtime_days": 45,
+   "is_bestseller": false,
+   "launched": true,
+   "scheduled": true,
+   "recalled": false,
+   "on_hand": 2400,
+   "in_inspection": 300,
+   "reserved": 0,
+   "on_order": [],
+   "sold_7d": 210,
+   "stockout_days_7d": 0,
+   "ad_daily": 50000,
+   "ad_top": false,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  },
+  {
+   "sku_id": "ST26FOT902",
+   "name": "견본 코트 B",
+   "category": "아우터",
+   "price": 259000,
+   "unit_cost": 98000,
+   "moq": 300,
+   "factory_leadtime_days": 60,
+   "is_bestseller": true,
+   "launched": true,
+   "scheduled": true,
+   "recalled": false,
+   "on_hand": 640,
+   "in_inspection": 0,
+   "reserved": 40,
+   "on_order": [],
+   "sold_7d": 180,
+   "stockout_days_7d": 1,
+   "ad_daily": 120000,
+   "ad_top": true,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  },
+  {
+   "sku_id": "ST26FAC903",
+   "name": "견본 머플러 C",
+   "category": "액세서리",
+   "price": 39000,
+   "unit_cost": 11000,
+   "moq": 600,
+   "factory_leadtime_days": 38,
+   "is_bestseller": false,
+   "launched": false,
+   "scheduled": false,
+   "recalled": false,
+   "on_hand": 0,
+   "in_inspection": 0,
+   "reserved": 0,
+   "on_order": [],
+   "sold_7d": 0,
+   "stockout_days_7d": 0,
+   "ad_daily": 0,
+   "ad_top": false,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  }
+ ],
+ "base": [
+  {
+   "sku_id": "ST26FKN901",
+   "name": "견본 니트 A",
+   "category": "니트",
+   "price": 89000,
+   "unit_cost": 31000,
+   "moq": 500,
+   "factory_leadtime_days": 45,
+   "is_bestseller": false,
+   "launched": true,
+   "scheduled": true,
+   "recalled": false,
+   "on_hand": 2400,
+   "in_inspection": 300,
+   "reserved": 0,
+   "on_order": [],
+   "sold_7d": 210,
+   "stockout_days_7d": 0,
+   "ad_daily": 50000,
+   "ad_top": false,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  },
+  {
+   "sku_id": "ST26FOT902",
+   "name": "견본 코트 B",
+   "category": "아우터",
+   "price": 259000,
+   "unit_cost": 98000,
+   "moq": 300,
+   "factory_leadtime_days": 60,
+   "is_bestseller": true,
+   "launched": true,
+   "scheduled": true,
+   "recalled": false,
+   "on_hand": 640,
+   "in_inspection": 0,
+   "reserved": 40,
+   "on_order": [],
+   "sold_7d": 180,
+   "stockout_days_7d": 1,
+   "ad_daily": 120000,
+   "ad_top": true,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  },
+  {
+   "sku_id": "ST26FAC903",
+   "name": "견본 머플러 C",
+   "category": "액세서리",
+   "price": 39000,
+   "unit_cost": 11000,
+   "moq": 600,
+   "factory_leadtime_days": 38,
+   "is_bestseller": false,
+   "launched": false,
+   "scheduled": false,
+   "recalled": false,
+   "on_hand": 0,
+   "in_inspection": 0,
+   "reserved": 0,
+   "on_order": [],
+   "sold_7d": 0,
+   "stockout_days_7d": 0,
+   "ad_daily": 0,
+   "ad_top": false,
+   "overrides": {
+    "ad_budget": null,
+    "preorder": null,
+    "inspect_first": false,
+    "rebalanced": false,
+    "reorder_scale": null,
+    "promo": null
+   }
+  }
+ ],
+ "tables": {},
+ "inbox": {
+  "year": {
+   "id": "y1",
+   "label": "27FW",
+   "practice": false,
+   "start": "2027-12-05"
+  },
+  "docs": [
+   {
+    "id": "D001",
+    "from": "견본 공장",
+    "subject": "견본 서류 1",
+    "body": "견본 서류입니다. 실제 서류의 말과 양식은 당일 서류함에서 봅니다.\n- 상품: 견본 니트 A\n- 들어올 날: 12/20\n- 수량: 1,000장",
+    "round": 0
+   },
+   {
+    "id": "D002",
+    "from": "견본 공장",
+    "subject": "견본 서류 2",
+    "body": "견본 서류입니다.\n- 상품: 견본 코트 B\n- 납기가 바뀌었다는 연락",
+    "round": 0
+   },
+   {
+    "id": "D003",
+    "from": "고객 상담",
+    "subject": "견본 상담 티켓",
+    "body": "견본 서류입니다.\n- 상품: 견본 니트 A\n- 내용: 사이즈 문의",
+    "round": 0
+   },
+   {
+    "id": "D004",
+    "from": "재무",
+    "subject": "견본 정산 내역",
+    "body": "견본 서류입니다.\n- 채널: 자사몰\n- 달: 2027-11",
+    "round": 0
+   }
+  ],
+  "forms": [
+   {
+    "type": "inbound",
+    "system": "ERP 입고",
+    "key": [
+     "sku_id"
+    ],
+    "fields": [
+     {
+      "key": "sku_id",
+      "kind": "sku"
+     },
+     {
+      "key": "qty",
+      "kind": "int",
+      "unit": "장"
+     },
+     {
+      "key": "date",
+      "kind": "date"
+     }
+    ]
+   },
+   {
+    "type": "leadtime",
+    "system": "ERP 납기",
+    "key": [
+     "sku_id"
+    ],
+    "fields": [
+     {
+      "key": "sku_id",
+      "kind": "sku"
+     },
+     {
+      "key": "leadtime_days",
+      "kind": "int",
+      "unit": "일"
+     }
+    ]
+   },
+   {
+    "type": "rate",
+    "system": "계약 조건",
+    "key": [
+     "item"
+    ],
+    "fields": [
+     {
+      "key": "item",
+      "kind": "enum",
+      "options": [
+       "inspection_crew_day",
+       "reorder_meeting"
+      ],
+      "labels": {
+       "inspection_crew_day": "검품 한 조의 하루 인건비(원)",
+       "reorder_meeting": "리오더 회의 한 번의 비용(원)"
+      }
+     },
+     {
+      "key": "value",
+      "kind": "int"
+     }
+    ]
+   },
+   {
+    "type": "settlement",
+    "system": "정산",
+    "key": [
+     "channel_id",
+     "month"
+    ],
+    "fields": [
+     {
+      "key": "channel_id",
+      "kind": "channel",
+      "options": [
+       "musinsa",
+       "29cm",
+       "wconcept",
+       "kakao",
+       "smartstore",
+       "own",
+       "offline"
+      ],
+      "labels": {
+       "musinsa": "무신사",
+       "29cm": "29CM",
+       "wconcept": "W컨셉",
+       "kakao": "카카오 선물하기",
+       "smartstore": "스마트스토어",
+       "own": "자사몰(카페24)",
+       "offline": "직영 플래그십 3곳"
+      }
+     },
+     {
+      "key": "month",
+      "kind": "month"
+     },
+     {
+      "key": "amount",
+      "kind": "int",
+      "unit": "원"
+     }
+    ]
+   },
+   {
+    "type": "cs",
+    "system": "CS 기록",
+    "key": [
+     "sku_id"
+    ],
+    "fields": [
+     {
+      "key": "sku_id",
+      "kind": "sku"
+     },
+     {
+      "key": "issue",
+      "kind": "enum",
+      "options": [
+       "size",
+       "defect",
+       "delivery"
+      ],
+      "labels": {
+       "size": "사이즈",
+       "defect": "불량",
+       "delivery": "배송"
+      }
+     }
+    ]
+   },
+   {
+    "type": "exposure",
+    "system": "협찬 대장",
+    "key": [
+     "sku_id"
+    ],
+    "fields": [
+     {
+      "key": "sku_id",
+      "kind": "sku"
+     },
+     {
+      "key": "date",
+      "kind": "date"
+     },
+     {
+      "key": "kind",
+      "kind": "enum",
+      "options": [
+       "airport",
+       "stage",
+       "broadcast",
+       "pictorial",
+       "drama"
+      ],
+      "labels": {
+       "airport": "공항",
+       "stage": "무대",
+       "broadcast": "방송",
+       "pictorial": "화보",
+       "drama": "드라마"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fresh": [
+  {
+   "id": "D001",
+   "from": "견본 공장",
+   "subject": "견본 서류 1",
+   "body": "견본 서류입니다. 실제 서류의 말과 양식은 당일 서류함에서 봅니다.\n- 상품: 견본 니트 A\n- 들어올 날: 12/20\n- 수량: 1,000장",
+   "round": 0
+  },
+  {
+   "id": "D002",
+   "from": "견본 공장",
+   "subject": "견본 서류 2",
+   "body": "견본 서류입니다.\n- 상품: 견본 코트 B\n- 납기가 바뀌었다는 연락",
+   "round": 0
+  },
+  {
+   "id": "D003",
+   "from": "고객 상담",
+   "subject": "견본 상담 티켓",
+   "body": "견본 서류입니다.\n- 상품: 견본 니트 A\n- 내용: 사이즈 문의",
+   "round": 0
+  },
+  {
+   "id": "D004",
+   "from": "재무",
+   "subject": "견본 정산 내역",
+   "body": "견본 서류입니다.\n- 채널: 자사몰\n- 달: 2027-11",
+   "round": 0
+  }
+ ],
+ "memory": null,
+ "defs": {
+  "actions": [
+   {
+    "key": "reorder_now",
+    "track": "production",
+    "label": "지금 리오더",
+    "kind": "number",
+    "unit": "장",
+    "min": 1,
+    "max": 30000,
+    "nullable": false,
+    "help": "정기 회의를 기다리지 않고 바로 발주합니다. 최소 발주량보다 적으면 최소 발주량으로 냅니다",
+    "open": true
+   },
+   {
+    "key": "ad_budget",
+    "track": "marketing",
+    "label": "상품 일 광고비",
+    "kind": "number",
+    "unit": "원",
+    "min": 0,
+    "max": 3000000,
+    "nullable": true,
+    "help": "null이면 회사 정책(광고 배분 기준)대로",
+    "open": true
+   },
+   {
+    "key": "preorder",
+    "track": null,
+    "label": "상품 예약 배송",
+    "kind": "bool",
+    "unit": "",
+    "nullable": true,
+    "help": "null이면 회사 정책(예약 배송)대로",
+    "open": true
+   },
+   {
+    "key": "inspect_first",
+    "track": "production",
+    "label": "검품 우선",
+    "kind": "bool",
+    "unit": "",
+    "nullable": false,
+    "open": true
+   },
+   {
+    "key": "rebalance",
+    "track": "md",
+    "label": "사이즈 재배분",
+    "kind": "none",
+    "unit": "",
+    "nullable": false,
+    "help": "직영 매장에 깔린 안 맞는 사이즈 재고를 그 사이즈가 팔리는 매장으로 옮깁니다(매장 간 이동). 상품당 1회",
+    "open": true
+   },
+   {
+    "key": "reorder_scale",
+    "track": "finance",
+    "label": "상품 정기 리오더 수량",
+    "kind": "number",
+    "unit": "배",
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "nullable": true,
+    "help": "정기 회의가 이 상품에 내는 리오더 수량에 곱합니다. 0이면 이 상품은 정기 리오더를 하지 않습니다. null이면 회사 정책(리오더 수량 배수)대로",
+    "open": true
+   },
+   {
+    "key": "promo",
+    "track": "marketing",
+    "label": "상품 기획전 참여",
+    "kind": "number",
+    "unit": "배",
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "nullable": true,
+    "help": "이 상품의 기획전 참여 정도. 0이면 이 상품은 기획전에서 뺍니다. null이면 회사 정책(자체 기획전 참여율)대로",
+    "open": true
+   }
+  ],
+  "levers": [
+   {
+    "key": "sample_cycle",
+    "label": "견본 정책 1(선택지)",
+    "kind": "enum",
+    "unit": "일",
+    "base": 14,
+    "min": null,
+    "max": null,
+    "step": null,
+    "options": [
+     {
+      "label": "2주마다",
+      "value": 14
+     },
+     {
+      "label": "매주",
+      "value": 7
+     }
+    ],
+    "track": "production",
+    "help": "견본입니다. 실제 정책의 이름·범위·도움말은 GET /api/definitions에서 읽습니다",
+    "open": true
+   },
+   {
+    "key": "sample_scale",
+    "label": "견본 정책 2(숫자)",
+    "kind": "number",
+    "unit": "배",
+    "base": 1,
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.1,
+    "options": null,
+    "track": "finance",
+    "help": "견본입니다",
+    "open": true
+   },
+   {
+    "key": "sample_basis",
+    "label": "견본 정책 3(인계 뒤 고칠 수 없는 정책)",
+    "kind": "enum",
+    "unit": null,
+    "base": "all_period",
+    "min": null,
+    "max": null,
+    "step": null,
+    "options": [
+     {
+      "label": "견본 값 1",
+      "value": "all_period"
+     },
+     {
+      "label": "견본 값 2",
+      "value": "full_price"
+     }
+    ],
+    "track": "md",
+    "help": "견본입니다. 남긴 정책(left_policy)에만 나오고 state.levers에는 없습니다",
+    "open": true
+   }
+  ],
+  "skus": [
+   {
+    "sku_id": "ST26FKN901",
+    "name": "견본 니트 A",
+    "category": "니트"
+   },
+   {
+    "sku_id": "ST26FOT902",
+    "name": "견본 코트 B",
+    "category": "아우터"
+   },
+   {
+    "sku_id": "ST26FAC903",
+    "name": "견본 머플러 C",
+    "category": "액세서리"
+   }
+  ],
+  "stage": null
+ }
+}
