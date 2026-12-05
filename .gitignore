@@ -4,3 +4,7 @@ node_modules/
 *.csv
 *.xlsx
 *.xls
+participant-kit/starter/.strata-state.json
+participant-kit/starter/.strata-state.json.run
+participant-kit/starter/dump-*.md
+participant-kit/starter/input-*.json
